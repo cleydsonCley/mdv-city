@@ -1,0 +1,1 @@
+Coloque aqui mdv-character.glb (com direitos de uso) e gere o build de novo. A primeira animação toca em loop.

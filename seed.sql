@@ -1,0 +1,3 @@
+insert into districts(name,sort) select n,i from unnest(array['Orla Atlântica','Centro Porto','Morro Coroa','Pão de Açúcar','Mangue Barra','Serra Ilha']) with ordinality as t(n,i) on conflict do nothing;
+insert into game_systems(name,sort) select n,i from unnest(array['Personagens e personalização','Economia e banco','Empregos e profissões','Polícia e segurança','Inventário','Celular no jogo','Veículos e concessionária','NPCs e população','Interações ambientais','Combate e armas','Mundo aberto','Social e comunicação']) with ordinality as t(n,i) on conflict do nothing;
+insert into news_categories(name) values('Atualizações'),('Comunidade') on conflict do nothing;
