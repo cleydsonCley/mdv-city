@@ -17,7 +17,8 @@ No SQL Editor, execute em ordem:
 3. `supabase/migrations/003_storage.sql`
 4. `supabase/migrations/004_extras.sql`
 5. `supabase/migrations/005_grants.sql`
-6. `supabase/seed.sql`
+6. `supabase/migrations/006_revoke.sql`
+7. `supabase/seed.sql`
 
 Primeiro admin (depois de criar a conta pelo site):
 `insert into user_roles(id,role) values('<uuid do usuário>','admin');`
