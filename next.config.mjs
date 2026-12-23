@@ -1,1 +1,1 @@
-export default {experimental:{serverActions:{bodySizeLimit:'3mb'}}}
+export default {outputFileTracingRoot:import.meta.dirname,experimental:{serverActions:{bodySizeLimit:'3mb'}}}

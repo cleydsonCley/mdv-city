@@ -1,0 +1,1 @@
+export default function manifest(){return {name:'MDV CITY',short_name:'MDV CITY',start_url:'/',display:'standalone' as const,background_color:'#0b0f2e',theme_color:'#0b0f2e',icons:[{src:'/icon.svg',sizes:'any',type:'image/svg+xml'}]}}
