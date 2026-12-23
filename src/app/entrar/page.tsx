@@ -15,7 +15,7 @@ async function auth(f:FormData){'use server'
  redirect('/conta')
 }
 export default async function P({searchParams}:{searchParams:Promise<{msg?:string}>}){const {msg}=await searchParams
-return <main className="wrap narrow"><PageHead kicker="Sua conta" title="Entrar"/>{msg&&<p role="status" className="note">{msg}</p>}<form action={auth} className="panel">
+return <main className="wrap narrow"><PageHead title="Entrar"/>{msg&&<p role="status" className="note">{msg}</p>}<form action={auth} className="panel">
 <label>E-mail<input name="email" type="email" required/></label>
 <label>Senha<input name="password" type="password" autoComplete="current-password"/></label>
 <button className="btn" name="op" value="login">Entrar</button><div className="actions"><button className="btn ghost" name="op" value="signup">Criar conta</button><button className="link" name="op" value="reset">Esqueci a senha</button></div>

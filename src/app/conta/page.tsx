@@ -15,7 +15,7 @@ export default async function P({searchParams}:{searchParams:Promise<{msg?:strin
  const s=await db(),{data:{user}}=await s.auth.getUser();if(!user)redirect('/entrar')
  const {data}=await s.from('profiles').select('display_name').eq('id',user.id).maybeSingle()
  const {data:adm}=await s.rpc('is_admin'),{msg}=await searchParams
- return <main className="wrap narrow"><PageHead kicker={user.email??''} title="Conta"/>{msg&&<p role="status" className="note">{msg}</p>}{adm&&<p><Link href="/admin" className="more">Abrir painel</Link></p>}<form action={save} className="panel">
+ return <main className="wrap narrow"><PageHead title="Conta">{user.email}</PageHead>{msg&&<p role="status" className="note">{msg}</p>}{adm&&<p><Link href="/admin" className="more">Abrir painel</Link></p>}<form action={save} className="panel">
  <label>Nome<input name="name" maxLength={60} defaultValue={data?.display_name??''}/></label>
  <label>Nova senha (opcional)<input name="password" type="password" autoComplete="new-password"/></label>
  <div className="actions"><button className="btn">Salvar</button><button className="btn ghost" name="op" value="out" formNoValidate>Sair</button></div></form></main>}

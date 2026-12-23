@@ -13,6 +13,6 @@ const base=[['O que é MDV City?','Um Roleplay brasileiro no Roblox, em desenvol
 export default async function P({searchParams}:{searchParams:Promise<{msg?:string}>}){
  const d=await pub('faq','order=sort'),{msg}=await searchParams
  const q=d.length?d.map(x=>[x.question,x.answer]):base
- return <main className="wrap"><PageHead kicker="Ajuda" title="FAQ"/><div className="split faq"><div className="qa">{q.map(([a,b])=><details key={a}><summary>{a}</summary><p>{b}</p></details>)}</div>
+ return <main className="wrap"><PageHead title="FAQ"/><div className="split faq"><div className="qa">{q.map(([a,b])=><details key={a}><summary>{a}</summary><p>{b}</p></details>)}</div>
  <section className="panel"><h2 className="h3">Fale com a equipe</h2>{msg&&<p role="status">{msg==='ok'?'Mensagem enviada.':'Não foi possível enviar. Confira os campos e tente mais tarde.'}</p>}
  <form action={send}><label>Nome<input name="name" required maxLength={80}/></label><label>E-mail<input name="email" type="email" required maxLength={200}/></label><label>Mensagem<textarea name="message" rows={4} required maxLength={2000}/></label><input name="site" className="trap" tabIndex={-1} autoComplete="off" aria-hidden="true"/><button className="btn">Enviar mensagem</button></form></section></div></main>}
